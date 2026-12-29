@@ -1,0 +1,157 @@
+{%- comment -%}
+  Cuenta atrás Fin de Año 2026 · Orient Fragance
+  Visible: 28/12/2026 00:00 → 31/12/2026 20:27 (hora de Madrid). Después se oculta sola.
+  Antes de las 20:00 del 31/12: «La promoción empieza en». De 20:00 a 20:27: «La oferta termina en».
+  Prueba sin esperar: añade a la URL ?of_cd_now=2026-12-31T19:10:00Z (hora UTC). Solo lo ve quien abre ese enlace.
+{%- endcomment -%}
+{%- assign of_cd_lang = request.locale.iso_code | slice: 0, 2 -%}
+<div id="of-cd" class="of-cd" data-lang="{{ of_cd_lang }}" role="region" hidden>
+  <div class="of-cd__in">
+    <div class="of-cd__txt">
+      <p class="of-cd__t1"></p>
+      <p class="of-cd__t2"></p>
+      <p class="of-cd__t3"></p>
+    </div>
+    <div class="of-cd__timer">
+      <p class="of-cd__lbl"></p>
+      <div class="of-cd__clock" aria-hidden="true">
+        <span class="of-cd__u" data-u="d"><b>00</b><small></small></span>
+        <span class="of-cd__u" data-u="h"><b>00</b><small></small></span>
+        <span class="of-cd__u" data-u="m"><b>00</b><small></small></span>
+        <span class="of-cd__u" data-u="s"><b>00</b><small></small></span>
+      </div>
+      <span class="of-cd__sr"></span>
+    </div>
+  </div>
+</div>
+<style>
+  .shopify-section:has(#of-cd) .section-spacing{padding-block:0}
+  .shopify-section:has(#of-cd) .container{max-width:none;padding-inline:0;margin-inline:0}
+  .of-cd{--g:#d4af37;--g2:#e8c547;background:#111;color:#fff;font-family:inherit;line-height:1.25;text-align:center}
+  .of-cd[hidden]{display:none!important}
+  .of-cd p{margin:0}
+  .of-cd__in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .of-cd__t1{font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+  .of-cd__t1 em{font-style:normal;color:var(--g2)}
+  .of-cd__t2{font-size:13px;opacity:.92;margin-top:2px}
+  .of-cd__t3{font-size:12px;opacity:.75;margin-top:2px}
+  .of-cd__t3:empty,.of-cd__t2:empty{display:none}
+  .of-cd__timer{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .of-cd__lbl{font-size:12px;letter-spacing:.04em;opacity:.9}
+  .of-cd__clock{display:flex;gap:6px;justify-content:center}
+  .of-cd__u{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:5px 6px 4px;border:1px solid var(--g);border-radius:4px;background:rgba(255,255,255,.04)}
+  .of-cd__u[hidden]{display:none}
+  .of-cd__u b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--g2)}
+  .of-cd__u small{font-size:9px;text-transform:uppercase;letter-spacing:.1em;opacity:.8;margin-top:1px}
+  .of-cd__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .of-cd.is-live{background:linear-gradient(135deg,#8a1418,#5e0b0f);color:#fff}
+  .of-cd.is-live .of-cd__t1 em{color:var(--g2)}
+  .of-cd.is-live .of-cd__u{background:#111;border-color:var(--g)}
+  .of-cd.is-live .of-cd__u b{color:#fff}
+  @media (max-width:749px){
+    .of-cd__in{padding:8px 12px;gap:6px}
+    .of-cd__t1{font-size:14px}
+    .of-cd__t2{font-size:12px;margin-top:1px}
+    .of-cd__t3{font-size:11px;margin-top:1px}
+    .of-cd__lbl{font-size:11px}
+    .of-cd__clock{gap:5px}
+    .of-cd__u{min-width:40px;padding:3px 5px 3px}
+    .of-cd__u b{font-size:18px}
+    .of-cd__u small{font-size:8px}
+  }
+  @media (prefers-reduced-motion:no-preference){.of-cd.is-live .of-cd__t1 em{display:inline-block;animation:ofcdp 1.6s ease-in-out infinite}}
+  .shopify-section:has(#of-cd){position:sticky;top:0;z-index:3}
+  .of-cd.is-stuck .of-cd__in{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;padding:6px 12px}
+  .of-cd.is-stuck .of-cd__txt{text-align:center}
+  .of-cd.is-stuck .of-cd__t2,.of-cd.is-stuck .of-cd__t3{display:none}
+  .of-cd.is-stuck .of-cd__t1{font-size:13px}
+  .of-cd.is-stuck .of-cd__timer{flex-direction:row;gap:8px}
+  .of-cd.is-stuck .of-cd__lbl{display:none}
+  .of-cd.is-stuck .of-cd__clock{gap:4px}
+  .of-cd.is-stuck .of-cd__u{flex-direction:row;align-items:baseline;gap:2px;min-width:0;padding:2px 6px;border-radius:3px}
+  .of-cd.is-stuck .of-cd__u b{font-size:15px}
+  .of-cd.is-stuck .of-cd__u small{font-size:9px;margin:0}
+  @media (min-width:750px){
+    .of-cd.is-stuck .of-cd__in{gap:16px;padding:6px 24px}
+    .of-cd.is-stuck .of-cd__t1{font-size:15px}
+    .of-cd.is-stuck .of-cd__lbl{display:block;font-size:12px}
+    .of-cd.is-stuck .of-cd__u b{font-size:17px}
+  }
+  @keyframes ofcdp{50%{transform:scale(1.08)}}
+  @media (min-width:750px){
+    .of-cd__in{flex-direction:row;justify-content:center;gap:40px;padding:12px 24px;text-align:left}
+    .of-cd__txt{text-align:left}
+    .of-cd__t1{font-size:18px}
+    .of-cd__t2{font-size:14px}
+    .of-cd__u{min-width:54px}
+    .of-cd__u b{font-size:24px}
+  }
+</style>
+<script>
+(function(){
+  var el=document.getElementById('of-cd');if(!el||el.dataset.ok)return;el.dataset.ok='1';
+  var START=Date.UTC(2026,11,27,23,0,0),GO=Date.UTC(2026,11,31,19,0,0),END=Date.UTC(2026,11,31,19,27,0);
+  var L={
+    es:{aria:'Cuenta atrás Fin de Año',u:['días','horas','min','seg'],
+      pre:['27 MINUTOS · <em>−27 %</em>','La última gran oferta del año.','31/12 · 20:00 – 20:27 (hora de Madrid).','La promoción empieza en'],
+      live:['¡YA ESTÁ AQUÍ! <em>−27 %</em>','En toda la web · Sin código.','','¡Date prisa! La oferta termina en'],
+      sr:['Empieza en','Termina en','días','horas','minutos']},
+    en:{aria:'New Year countdown',u:['days','hrs','min','sec'],
+      pre:['27 MINUTES · <em>−27%</em>','The last big deal of the year.','31/12 · 20:00 – 20:27 (Madrid time).','The sale starts in'],
+      live:['IT\'S HERE! <em>−27%</em>','Sitewide · No code needed.','','Hurry! The offer ends in'],
+      sr:['Starts in','Ends in','days','hours','minutes']},
+    pt:{aria:'Contagem decrescente de Fim de Ano',u:['dias','horas','min','seg'],
+      pre:['27 MINUTOS · <em>−27 %</em>','A última grande oferta do ano.','31/12 · 20:00 – 20:27 (hora de Madrid).','A promoção começa em'],
+      live:['JÁ CHEGOU! <em>−27 %</em>','Em todo o site · Sem código.','','Apressa-te! A oferta termina em'],
+      sr:['Começa em','Termina em','dias','horas','minutos']}
+  };
+  var lg=(el.getAttribute('data-lang')||document.documentElement.lang||'es').slice(0,2).toLowerCase();
+  var T=L[lg]||L.es;el.setAttribute('aria-label',T.aria);
+  var sec=el.closest('.shopify-section');
+  var q=null;try{q=new URLSearchParams(location.search).get('of_cd_now')}catch(e){}
+  var sim=q?Date.parse(q):NaN,t0=Date.now(),off=0;
+  function now(){return isNaN(sim)?Date.now()+off:sim+(Date.now()-t0)}
+  var $=function(s){return el.querySelector(s)};
+  var U={d:$('[data-u="d"]'),h:$('[data-u="h"]'),m:$('[data-u="m"]'),s:$('[data-u="s"]')};
+  ['d','h','m','s'].forEach(function(k,i){U[k].querySelector('small').textContent=T.u[i]});
+  var st='',lastSr='',timer=null;
+  function show(v){el.hidden=!v;if(sec)sec.style.display=v?'':'none'}
+  function pad(n){return(n<10?'0':'')+n}
+  function paint(s){
+    st=s;var t=s==='live'?T.live:T.pre;
+    el.classList.toggle('is-live',s==='live');
+    $('.of-cd__t1').innerHTML=t[0];$('.of-cd__t2').textContent=t[1];$('.of-cd__t3').textContent=t[2];$('.of-cd__lbl').textContent=t[3];
+  }
+  function tick(){
+    var n=now(),s=n<START?'off':n<GO?'pre':n<END?'live':'end';
+    if(s==='off'||s==='end'){show(false);if(s==='end'&&timer){clearInterval(timer);timer=null}return}
+    if(s!==st)paint(s);show(true);
+    var left=Math.max(0,Math.ceil(((s==='pre'?GO:END)-n)/1000));
+    var d=Math.floor(left/86400),h=Math.floor(left%86400/3600),m=Math.floor(left%3600/60),x=left%60;
+    U.d.hidden=d<1;U.h.hidden=s==='live'||(d<1&&h<1);
+    U.d.firstChild.textContent=pad(d);U.h.firstChild.textContent=pad(h);U.m.firstChild.textContent=pad(m);U.s.firstChild.textContent=pad(x);
+    var sr=(s==='pre'?T.sr[0]:T.sr[1])+' '+(d?d+' '+T.sr[2]+', ':'')+(h?h+' '+T.sr[3]+', ':'')+m+' '+T.sr[4];
+    if(sr!==lastSr){lastSr=sr;$('.of-cd__sr').textContent=sr}
+  }
+  /* Fija al hacer scroll: se pega justo debajo de la barra de anuncios; si la cabecera está visible, debajo de la cabecera, sin solaparse */
+  var ab=document.querySelector('.shopify-section--announcement-bar'),hd=document.querySelector('.shopify-section--header .header')||document.querySelector('.shopify-section--header'),sen=null,raf=0;
+  if(sec){sen=document.createElement('div');sen.setAttribute('aria-hidden','true');sen.style.cssText='height:1px;margin-top:-1px;pointer-events:none';sec.parentNode.insertBefore(sen,sec)}
+  function pos(){
+    if(!sec||el.hidden)return;var t=0,r;
+    if(ab){r=ab.getBoundingClientRect();if(getComputedStyle(ab).position==='sticky'&&r.bottom>0)t=r.bottom}
+    if(hd){r=hd.getBoundingClientRect();if(r.bottom>t&&r.top<=t+1)t=r.bottom}
+    t=Math.max(0,Math.round(t));if(sec.style.top!==t+'px')sec.style.top=t+'px';
+    el.classList.toggle('is-stuck',!!sen&&scrollY>4&&sen.getBoundingClientRect().top<t-4);
+  }
+  /* Sigue a la cabecera fotograma a fotograma mientras la cuenta atrás está visible (sin animación propia, para que no se quede flotando) */
+  function loop(){raf=0;if(el.hidden||document.hidden)return;pos();raf=requestAnimationFrame(loop)}
+  function kick(){if(!raf&&!el.hidden&&!document.hidden)raf=requestAnimationFrame(loop)}
+  addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);document.addEventListener('visibilitychange',kick);
+  tick();kick();timer=setInterval(function(){tick();kick()},1000);
+  if(isNaN(sim)&&window.fetch){
+    fetch('/cart.js',{method:'HEAD',cache:'no-store',credentials:'same-origin'}).then(function(r){
+      var d=Date.parse(r.headers.get('date'));if(!isNaN(d)){var o=d-Date.now();if(Math.abs(o)>3000){off=o;tick()}}
+    }).catch(function(){});
+  }
+})();
+</script>
